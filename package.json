@@ -1,0 +1,14 @@
+{
+  "name": "stock-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A-share stock quote, trend and AI analysis assistant.",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

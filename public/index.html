@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A 股分析助手</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">A-SHARE INTELLIGENCE</p>
+          <h1>股票分析助手</h1>
+        </div>
+        <div class="clock">
+          <span id="currentDate">--</span>
+          <strong id="currentTime">--:--</strong>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel sidebar">
+          <form id="stockForm" class="add-form">
+            <label for="stockInput">股票代码</label>
+            <div class="input-row">
+              <input id="stockInput" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="例如 600519" />
+              <button class="icon-button primary" type="submit" title="添加股票">+</button>
+            </div>
+          </form>
+
+          <div class="section-title">
+            <span>自选列表</span>
+            <button id="refreshBtn" class="ghost-button" type="button">刷新</button>
+          </div>
+          <div id="stockList" class="stock-list"></div>
+
+          <div class="actions">
+            <button id="analyzeBtn" class="wide-button primary" type="button">分析勾选股票</button>
+            <button id="forecastBtn" class="wide-button forecast-secondary" type="button">预测未来走势</button>
+          </div>
+        </aside>
+
+        <section class="content">
+          <div class="hero panel">
+            <div>
+              <p class="eyebrow">LIVE QUOTE</p>
+              <h2 id="activeTitle">请选择股票</h2>
+              <div class="quote-line">
+                <strong id="activePrice">--</strong>
+                <span id="activeChange" class="neutral">--</span>
+              </div>
+            </div>
+            <div class="metric-grid">
+              <div><span>开盘</span><strong id="metricOpen">--</strong></div>
+              <div><span>最高</span><strong id="metricHigh">--</strong></div>
+              <div><span>最低</span><strong id="metricLow">--</strong></div>
+              <div><span>换手</span><strong id="metricTurnover">--</strong></div>
+            </div>
+          </div>
+
+          <div class="chart-panel panel">
+            <div class="section-title">
+              <span id="chartTitle">今日分时走势</span>
+              <div class="chart-switch" role="group" aria-label="走势图范围">
+                <button id="todayTrendBtn" class="ghost-button active" type="button">今日走势</button>
+                <button id="ninetyTrendBtn" class="ghost-button" type="button">近90天走势</button>
+              </div>
+              <span id="chartHint">收盘价</span>
+            </div>
+            <canvas id="trendChart" width="1200" height="520"></canvas>
+          </div>
+
+          <div id="forecastArea" class="forecast-area"></div>
+
+          <div id="analysisArea" class="analysis-area"></div>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
